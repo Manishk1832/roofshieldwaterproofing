@@ -1,0 +1,29 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="puBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06101E"/>
+      <stop offset="100%" stop-color="#112A4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#puBg)"/>
+
+  <g transform="translate(100, 60)">
+    <!-- Concrete Wall with Active Crack -->
+    <rect x="100" y="50" width="400" height="380" fill="#1B2838" stroke="#334B68" stroke-width="2"/>
+    <path d="M 280 50 L 290 140 L 315 230 L 290 320 L 310 430" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Expanding PU Polyurethane Foam (Yellow-Orange glowing) -->
+    <path d="M 280 50 L 290 140 L 315 230 L 290 320 L 310 430" stroke="#FFB703" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="300" cy="230" r="30" fill="#FB8500" opacity="0.75"/>
+    <circle cx="290" cy="140" r="22" fill="#FFB703" opacity="0.75"/>
+    <circle cx="295" cy="320" r="26" fill="#FB8500" opacity="0.75"/>
+
+    <!-- High-Pressure Injection Packer (Nozzle) -->
+    <polygon points="450,210 330,225 330,235 450,250" fill="#94A3B8" stroke="#E2E8F0" stroke-width="2"/>
+    <rect x="440" y="200" width="30" height="60" rx="4" fill="#475569"/>
+    <line x1="470" y1="230" x2="560" y2="230" stroke="#FF6B35" stroke-width="6"/>
+
+    <text x="350" y="200" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#FFB703">100+ BAR HIGH PRESSURE</text>
+    <text x="350" y="275" font-family="system-ui, sans-serif" font-size="13" fill="#94A3B8">EXPANDS 20X IN CONTACT WITH WATER</text>
+  </g>
+</svg>

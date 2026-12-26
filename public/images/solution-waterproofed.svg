@@ -1,0 +1,23 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="solGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1E3D"/>
+      <stop offset="100%" stop-color="#133668"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#solGrad)"/>
+  <rect x="50" y="50" width="700" height="500" fill="#0D274D" stroke="#00A8FF" stroke-width="3"/>
+  
+  <!-- Seamless high performance membrane with clean gloss reflections -->
+  <polygon points="100,450 700,450 650,250 150,250" fill="#0055D4"/>
+  <line x1="150" y1="250" x2="650" y2="250" stroke="#38BDF8" stroke-width="4"/>
+  
+  <!-- Lotus effect water beads rolling effortlessly -->
+  <circle cx="280" cy="340" r="16" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="340" cy="320" r="10" fill="#7DD3FC"/>
+  <circle cx="480" cy="360" r="20" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="560" cy="330" r="14" fill="#7DD3FC"/>
+
+  <rect x="80" y="80" width="220" height="38" rx="6" fill="#10B981"/>
+  <text x="190" y="105" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AFTER: ROOFSHIELD SYSTEM</text>
+</svg>

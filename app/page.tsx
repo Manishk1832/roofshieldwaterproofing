@@ -1,69 +1,157 @@
-import Image from "next/image";
+import React from "react";
+import type { Metadata } from "next";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import HeroVideo from "@/components/sections/HeroVideo";
+import TrustSection from "@/components/sections/TrustSection";
+import ServicesSection from "@/components/sections/ServicesSection";
+import ProblemSolutionSection from "@/components/sections/ProblemSolutionSection";
+import ProcessSection from "@/components/sections/ProcessSection";
+import IndustriesSection from "@/components/sections/IndustriesSection";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import GallerySection from "@/components/sections/GallerySection";
+import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
+import ReviewsFaqSection from "@/components/sections/ReviewsFaqSection";
+import BrandLogosSection from "@/components/sections/BrandLogosSection";
+import GoogleMapSection from "@/components/sections/GoogleMapSection";
+import ContactSection from "@/components/sections/ContactSection";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import MobileCallBar from "@/components/ui/MobileCallBar";
+import { COMPANY_INFO } from "@/lib/datas";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "RoofShield Waterproofing Solutions | Noida, Ghaziabad & Delhi NCR",
+  description:
+    "Advanced roof, terrace, wall seepage, basement, and industrial waterproofing engineering. Inspection-led diagnostics, elastomeric PU membranes, and PU injection grouting across Delhi NCR.",
+  keywords: [
+    "Roof waterproofing Noida",
+    "Terrace waterproofing Ghaziabad",
+    "Wall seepage treatment Delhi NCR",
+    "PU injection grouting",
+    "Basement waterproofing Delhi NCR",
+    "Industrial waterproofing services",
+    "Waterproofing contractor Noida",
+  ],
+  alternates: {
+    canonical: "https://roofshield.in",
+  },
+  openGraph: {
+    title: "RoofShield Waterproofing Solutions | Advanced Waterproofing Engineering",
+    description:
+      "Protecting Every Roof. Building a Stronger Tomorrow. Professional waterproofing solutions across Noida, Ghaziabad, and Delhi NCR.",
+    url: "https://roofshield.in",
+    siteName: "RoofShield Waterproofing Solutions",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-poster.svg",
+        width: 1200,
+        height: 630,
+        alt: "RoofShield Waterproofing Solutions",
+      },
+    ],
+  },
+};
+
+export default function HomePage() {
+  // Structured Data (JSON-LD) for LocalBusiness & Organization
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${COMPANY_INFO.websiteUrl}/#organization`,
+        "name": COMPANY_INFO.fullName,
+        "url": COMPANY_INFO.websiteUrl,
+        "logo": `${COMPANY_INFO.websiteUrl}${COMPANY_INFO.logoPath}`,
+        "telephone": COMPANY_INFO.phone,
+        "slogan": COMPANY_INFO.tagline,
+        "areaServed": [
+          { "@type": "City", "name": "Noida" },
+          { "@type": "City", "name": "Ghaziabad" },
+          { "@type": "City", "name": "Delhi" },
+          { "@type": "City", "name": "Gurugram" },
+          { "@type": "City", "name": "Greater Noida" }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": COMPANY_INFO.phone,
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${COMPANY_INFO.websiteUrl}/#localbusiness`,
+        "name": COMPANY_INFO.fullName,
+        "telephone": COMPANY_INFO.phone,
+        "priceRange": "₹₹",
+        "currenciesAccepted": "INR",
+        "paymentAccepted": "Cash, Bank Transfer, UPI",
+        "areaServed": ["Noida", "Ghaziabad", "Delhi", "Gurugram", "Greater Noida"],
+        "openingHours": "Mo-Sa 08:00-19:30"
+      }
+    ]
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <Navbar />
+
+      <main className="relative flex-grow">
+        {/* Section 1: Cinematic Hero with Scroll-Controlled Video */}
+        <HeroVideo />
+
+        {/* Section 1.5: Certified Application Partners & Brand Logos Auto-Scroll */}
+        <BrandLogosSection />
+
+        {/* Section 2: Trust and Expertise */}
+        <TrustSection />
+
+        {/* Section 3: Our Waterproofing Services (6 cards) */}
+        <ServicesSection />
+
+        {/* Section 4: The Problem and Solution (Interactive Slider) */}
+        <ProblemSolutionSection />
+
+        {/* Section 5: Our Waterproofing Process (5 Steps) */}
+        <ProcessSection />
+
+        {/* Section 6: Industries We Protect (Includes Three.js 3D Scene) */}
+        <IndustriesSection />
+
+        {/* Section 7: Featured Projects and Case Studies */}
+        <ProjectsSection />
+
+        {/* Section 7.5: Recent on-site work gallery */}
+        <GallerySection />
+
+        {/* Section 8: Why Choose RoofShield */}
+        <WhyChooseUsSection />
+
+        {/* Section 9: Customer Reviews and FAQs */}
+        <ReviewsFaqSection />
+
+        {/* Interactive Google Map: 4 Regional Service Locations (Noida, Gurugram, Ghaziabad, Delhi) */}
+        <GoogleMapSection />
+
+        {/* Section 10: Contact and Lead Generation */}
+        <ContactSection defaultLocation="Noida" sourceSlug="homepage" />
+        
       </main>
-    </div>
+
+      <Footer />
+
+      {/* Floating Triggers */}
+      <WhatsAppButton />
+      <MobileCallBar />
+    </>
   );
 }

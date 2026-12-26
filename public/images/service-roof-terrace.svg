@@ -1,0 +1,41 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="100%" stop-color="#1E3E62"/>
+    </linearGradient>
+    <linearGradient id="membrane" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00A8FF"/>
+      <stop offset="100%" stop-color="#0066FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+  <!-- Architectural terrace slab 3D isometric representation -->
+  <g transform="translate(100, 100)">
+    <!-- Base concrete slab -->
+    <polygon points="300,50 550,180 300,320 50,180" fill="#223348" stroke="#38BDF8" stroke-width="2"/>
+    <polygon points="50,180 300,320 300,380 50,240" fill="#172332"/>
+    <polygon points="300,320 550,180 550,240 300,380" fill="#1C2E42"/>
+
+    <!-- Waterproof Seamless Polymer Membrane Layer -->
+    <polygon points="300,80 520,195 300,315 80,195" fill="url(#membrane)" opacity="0.85"/>
+    <polygon points="80,195 300,315 300,325 80,205" fill="#0055D4"/>
+    <polygon points="300,315 520,195 520,205 300,325" fill="#0044AA"/>
+
+    <!-- Water droplet beads bouncing off surface -->
+    <circle cx="280" cy="180" r="14" fill="#38BDF8" opacity="0.9"/>
+    <circle cx="360" cy="150" r="10" fill="#7DD3FC" opacity="0.8"/>
+    <circle cx="220" cy="220" r="12" fill="#BAE6FD" opacity="0.8"/>
+    <circle cx="320" cy="240" r="8" fill="#38BDF8" opacity="0.9"/>
+
+    <!-- Technical Cross Section Line Markers -->
+    <line x1="560" y1="180" x2="620" y2="150" stroke="#FF6B35" stroke-width="2"/>
+    <circle cx="620" cy="150" r="4" fill="#FF6B35"/>
+    <text x="630" y="155" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#FF6B35">5-LAYER COAT</text>
+
+    <line x1="560" y1="210" x2="620" y2="210" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="620" cy="210" r="4" fill="#38BDF8"/>
+    <text x="630" y="215" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#38BDF8">RCC ROOF SLAB</text>
+  </g>
+</svg>

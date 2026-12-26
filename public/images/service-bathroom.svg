@@ -1,0 +1,25 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bathBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09182E"/>
+      <stop offset="100%" stop-color="#122A4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bathBg)"/>
+
+  <g transform="translate(120, 80)">
+    <!-- Sunken Slab Detail -->
+    <rect x="0" y="0" width="560" height="420" fill="#1C2D44" stroke="#2B466B" stroke-width="2"/>
+    <!-- Drain Pipe penetration -->
+    <rect x="250" y="150" width="60" height="270" fill="#334155" stroke="#64748B" stroke-width="2"/>
+    <ellipse cx="280" cy="150" rx="30" ry="12" fill="#00E5FF"/>
+    
+    <!-- Waterproof Collar Bandage Around Drain -->
+    <ellipse cx="280" cy="150" rx="55" ry="24" fill="none" stroke="#FF6B35" stroke-width="6"/>
+    
+    <!-- Flexible waterproof elastomeric tanking layer -->
+    <path d="M 0 320 L 240 320 L 250 180 L 310 180 L 320 320 L 560 320" stroke="#0077FF" stroke-width="12" fill="none"/>
+
+    <text x="180" y="70" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#38BDF8">SUNKEN SLAB & DRAIN COLLAR SEAL</text>
+  </g>
+</svg>

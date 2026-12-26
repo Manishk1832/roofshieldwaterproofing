@@ -1,0 +1,29 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="baseBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081220"/>
+      <stop offset="100%" stop-color="#162E4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#baseBg)"/>
+
+  <g transform="translate(100, 60)">
+    <!-- Soil & Ground Water Side (Left) -->
+    <rect x="0" y="40" width="220" height="420" fill="#18231E"/>
+    <text x="30" y="80" font-family="system-ui, sans-serif" font-size="14" fill="#38BDF8">HIGH WATER TABLE</text>
+    <!-- Water table waves -->
+    <path d="M 20 120 Q 60 110 100 120 T 180 120" stroke="#0284C7" stroke-width="3" fill="none"/>
+    <path d="M 20 160 Q 60 150 100 160 T 180 160" stroke="#0284C7" stroke-width="3" fill="none"/>
+
+    <!-- Retaining Wall (Concrete) -->
+    <rect x="220" y="40" width="120" height="420" fill="#2D3B48" stroke="#485B6F" stroke-width="2"/>
+    
+    <!-- Crystalline Negative-Side Treatment (Blue barrier layer) -->
+    <rect x="340" y="40" width="20" height="420" fill="#00E5FF"/>
+    
+    <!-- Clean Dry Basement Interior (Right) -->
+    <rect x="360" y="40" width="240" height="420" fill="#0D1B2A"/>
+    <text x="400" y="240" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">DRY BASEMENT</text>
+    <text x="400" y="270" font-family="system-ui, sans-serif" font-size="13" fill="#38BDF8">CRYSTALLINE SLURRY</text>
+  </g>
+</svg>

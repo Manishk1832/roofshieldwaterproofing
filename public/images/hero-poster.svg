@@ -1,0 +1,55 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050C18"/>
+      <stop offset="60%" stop-color="#0A1E3D"/>
+      <stop offset="100%" stop-color="#030811"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00A3FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0052CC" stop-opacity="0.2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#0084FF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <circle cx="960" cy="450" r="600" fill="url(#glow)"/>
+
+  <!-- Architectural Building Outline -->
+  <g stroke="#1E3A5F" stroke-width="1.5" fill="none" opacity="0.6">
+    <line x1="200" y1="900" x2="1720" y2="900"/>
+    <line x1="350" y1="900" x2="350" y2="400"/>
+    <line x1="350" y1="400" x2="700" y2="400"/>
+    <line x1="700" y1="400" x2="700" y2="900"/>
+
+    <line x1="700" y1="900" x2="700" y2="280"/>
+    <line x1="700" y1="280" x2="1220" y2="280"/>
+    <line x1="1220" y1="280" x2="1220" y2="900"/>
+
+    <line x1="1220" y1="900" x2="1220" y2="480"/>
+    <line x1="1220" y1="480" x2="1570" y2="480"/>
+    <line x1="1570" y1="480" x2="1570" y2="900"/>
+
+    <!-- Grid architectural lines -->
+    <path d="M720 320h480 M720 380h480 M720 440h480 M720 500h480 M720 560h480 M720 620h480 M720 680h480 M720 740h480 M720 800h480" stroke="#00A3FF" stroke-opacity="0.2"/>
+  </g>
+
+  <!-- Glowing Water Shield Hemisphere -->
+  <path d="M 600 900 A 380 380 0 0 1 1320 900 Z" fill="url(#shieldGrad)" stroke="#38BDF8" stroke-width="3" opacity="0.85"/>
+  <ellipse cx="960" cy="520" rx="360" ry="12" fill="#38BDF8" opacity="0.4"/>
+
+  <!-- Water Drops / Rain Beading -->
+  <circle cx="850" cy="380" r="4" fill="#38BDF8"/>
+  <circle cx="920" cy="340" r="5" fill="#FFFFFF"/>
+  <circle cx="1040" cy="360" r="4" fill="#38BDF8"/>
+  <circle cx="1100" cy="420" r="6" fill="#FFFFFF"/>
+  <circle cx="960" cy="300" r="7" fill="#38BDF8"/>
+
+  <!-- Text Branding Accent -->
+  <text x="960" y="980" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#94A3B8" text-anchor="middle" letter-spacing="6">
+    ROOFSHIELD WATERPROOFING SOLUTIONS • CINEMATIC EXPERIENCE
+  </text>
+</svg>

@@ -1,0 +1,34 @@
+import React from "react";
+import type { Metadata } from "next";
+import { LOCATIONS } from "@/lib/locationData";
+import LocationPageTemplate from "@/components/locations/LocationPageTemplate";
+
+const location = LOCATIONS.gurugram;
+
+export const metadata: Metadata = {
+  title: location.metaTitle,
+  description: location.metaDescription,
+  keywords: location.keywords,
+  alternates: {
+    canonical: `https://roofshield.in${location.routePath}`,
+  },
+  openGraph: {
+    title: location.metaTitle,
+    description: location.metaDescription,
+    url: `https://roofshield.in${location.routePath}`,
+    siteName: "RoofShield Waterproofing Solutions",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-poster.svg",
+        width: 1200,
+        height: 630,
+        alt: location.heroHeadline,
+      },
+    ],
+  },
+};
+
+export default function GurugramLocationPage() {
+  return <LocationPageTemplate location={location} />;
+}

@@ -1,0 +1,14 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#1A1818"/>
+  <rect x="50" y="50" width="700" height="500" fill="#2E2825" stroke="#4A3F3A" stroke-width="3"/>
+  <!-- Paint flaking, cracks, brown damp water stains -->
+  <path d="M 120 180 Q 250 280 400 160 Q 550 260 680 140 L 680 50 L 120 50 Z" fill="#423528" opacity="0.9"/>
+  <path d="M 220 120 L 260 210 L 240 280 L 280 390 L 320 480" stroke="#1F150D" stroke-width="6" fill="none"/>
+  <path d="M 450 100 L 480 230 L 440 310 L 470 420" stroke="#1F150D" stroke-width="5" fill="none"/>
+  <!-- Water drops dripping from ceiling -->
+  <circle cx="280" cy="410" r="10" fill="#6B7280" opacity="0.6"/>
+  <circle cx="470" cy="440" r="12" fill="#6B7280" opacity="0.6"/>
+  
+  <rect x="80" y="80" width="160" height="38" rx="6" fill="#EF4444"/>
+  <text x="160" y="105" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">BEFORE: SEVERE LEAK</text>
+</svg>

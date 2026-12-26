@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 84" width="200" height="84">
+  <!-- Top Dark Slate Header Box with FOSROC -->
+  <rect x="44" y="6" width="112" height="22" rx="2" fill="#505459"/>
+  <text x="100" y="22" text-anchor="middle" font-family="'Arial Black', 'Segoe UI Black', Arial, sans-serif" font-weight="900" font-size="14.5" fill="#FFFFFF" letter-spacing="1">
+    FOSROC
+  </text>
+
+  <!-- Iconic Red Geometric Human Symbol -->
+  <g fill="#E31B23" transform="translate(100, 32)">
+    <!-- Central Head & Spine -->
+    <rect x="-5" y="2" width="10" height="15"/>
+    
+    <!-- Left Arm Structure -->
+    <path d="M -22 2 H -40 V 18 H -30 V 10 H -22 Z"/>
+    
+    <!-- Right Arm Structure -->
+    <path d="M 22 2 H 40 V 18 H 30 V 10 H 22 Z"/>
+    
+    <!-- Left Leg Stepping Down -->
+    <path d="M -5 17 H -18 V 33 H -40 V 44 H -28 V 26 H -5 Z"/>
+    
+    <!-- Right Leg Stepping Down -->
+    <path d="M 5 17 H 18 V 33 H 40 V 44 H 28 V 26 H 5 Z"/>
+  </g>
+</svg>
