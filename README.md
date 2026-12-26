@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RoofShield Waterproofing Solutions — Premium Next.js Website
 
 > **Tagline:** Protecting Every Roof. Building a Stronger Tomorrow.  
@@ -197,3 +198,6 @@ pnpm start
 pnpm lint
 \`\`\`
 *(Build compiles with zero TypeScript errors and passes all strict ESLint checks).*
+=======
+# roofshieldwaterproofing
+>>>>>>> f72913faa5b85142e8960d9b98c282321bacc226
