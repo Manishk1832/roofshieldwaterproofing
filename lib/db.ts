@@ -1,6 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
 // Pass pg explicitly: Sequelize's dynamic require cannot find it inside
 // the Vercel serverless bundle ("Please install pg package manually").
+// @ts-expect-error pg ships no TypeScript types; Sequelize only needs the module object.
 import pg from "pg";
 
 const databaseUrl = process.env.DATABASE_URL;
@@ -13,7 +14,7 @@ export const sequelize =
   globalForSequelize.roofShieldSequelize ??
   new Sequelize(databaseUrl || "postgres://postgres:postgres@localhost:5432/roofshield", {
     dialect: "postgres",
-    dialectModule: pg,
+    dialectModule: pg as never,
     logging: false,
     pool: { max: 10, min: 0, acquire: 30_000, idle: 10_000 },
     dialectOptions: process.env.NODE_ENV === "production" ? { ssl: { require: true, rejectUnauthorized: false } } : undefined,
