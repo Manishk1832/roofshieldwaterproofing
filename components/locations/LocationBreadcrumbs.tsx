@@ -16,19 +16,19 @@ export default function LocationBreadcrumbs({ city }: BreadcrumbsProps) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://roofshield.in",
+        "item": "https://roofshieldwaterproofing.com",
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Service Corridors",
-        "item": "https://roofshield.in/#locations",
+        "item": "https://roofshieldwaterproofing.com/#locations",
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": `Waterproofing in ${city}`,
-        "item": `https://roofshield.in/waterproofing-services-in-${city.toLowerCase().replace(/\s+/g, "-")}`,
+        "item": `https://roofshieldwaterproofing.com/waterproofing-services-in-${city.toLowerCase().replace(/\s+/g, "-")}`,
       },
     ],
   };

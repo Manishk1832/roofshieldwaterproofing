@@ -68,8 +68,8 @@ export function renderQuotationPdf(quote: QuotationDocument) {
     document.fillColor(navy).font("Helvetica-Bold").fontSize(15).text("ROOFSHIELD", brandX, 47, { width: 245 });
     document.fillColor(blue).font("Helvetica-Bold").fontSize(7.5).text("WATERPROOFING SOLUTIONS", brandX, 66, { characterSpacing: 1 });
     document.fillColor(muted).font("Helvetica").fontSize(8).text("Noida, Ghaziabad, Delhi NCR, India", brandX, 82);
-    document.text("+91 8799761140  ·  info@roofshield.in", brandX, 96);
-    document.text("roofshield.in", brandX, 110);
+    document.text("+91 8799761140  ·  info@roofshieldwaterproofing.com", brandX, 96);
+    document.text("roofshieldwaterproofing.com", brandX, 110);
 
     document.fillColor(navy).font("Helvetica-Bold").fontSize(21).text("QUOTATION", 361, 48, { width: 186, align: "right" });
     document.fillColor(orange).font("Helvetica-Bold").fontSize(9).text(quote.reference, 361, 78, { width: 186, align: "right" });
@@ -155,7 +155,7 @@ export function renderQuotationPdf(quote: QuotationDocument) {
         left, pageBottom + 8, { width, align: "center" },
       );
       document.fillColor(muted).font("Helvetica").fontSize(7).text(
-        `RoofShield Waterproofing Solutions  ·  roofshield.in  ·  ${page + 1} / ${pageRange.count}`,
+        `RoofShield Waterproofing Solutions  ·  roofshieldwaterproofing.com  ·  ${page + 1} / ${pageRange.count}`,
         left, pageBottom + 25, { width, align: "center" },
       );
       document.page.margins.bottom = bottomMargin;

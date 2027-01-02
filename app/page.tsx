@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "RoofShield Waterproofing Solutions | Advanced Waterproofing Engineering",
     description:
       "Protecting Every Roof. Building a Stronger Tomorrow. Professional waterproofing solutions across Noida, Ghaziabad, and Delhi NCR.",
-    url: "https://roofshield.in",
+    url: "https://roofshieldwaterproofing.com",
     siteName: "RoofShield Waterproofing Solutions",
     locale: "en_IN",
     type: "website",

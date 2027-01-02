@@ -94,6 +94,39 @@ export default function ContactSection({
     setSubmitting(true);
 
     try {
+      // Temporary: send enquiry by EmailJS until the production database is set up.
+      // Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID and
+      // NEXT_PUBLIC_EMAILJS_PUBLIC_KEY in Vercel env vars to enable.
+      const emailjsService = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const emailjsTemplate = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const emailjsKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      if (emailjsService && emailjsTemplate && emailjsKey) {
+        const mailRes = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: emailjsService,
+            template_id: emailjsTemplate,
+            user_id: emailjsKey,
+            template_params: {
+              from_name: formData.fullName,
+              phone: formData.phone,
+              reply_to: formData.email,
+              property_type: formData.propertyType,
+              service: formData.service,
+              location: formData.location,
+              message: formData.description,
+              source: formData.sourceSlug,
+            },
+          }),
+        });
+        if (mailRes.ok) {
+          setSubmitSuccess(true);
+          setLeadRefId("CONFIRMED");
+          return;
+        }
+      }
+
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

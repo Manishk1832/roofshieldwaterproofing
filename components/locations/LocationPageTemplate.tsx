@@ -68,7 +68,7 @@ export default function LocationPageTemplate({
       {
         "@type": "LocalBusiness",
         name: "RoofShield Waterproofing Solutions",
-        url: `https://roofshield.in${location.routePath}`,
+        url: `https://roofshieldwaterproofing.com${location.routePath}`,
         telephone: COMPANY_INFO.phone,
         email: COMPANY_INFO.email,
         areaServed: [
@@ -81,9 +81,9 @@ export default function LocationPageTemplate({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://roofshield.in" },
-          { "@type": "ListItem", position: 2, name: "Service Areas", item: "https://roofshield.in/locations" },
-          { "@type": "ListItem", position: 3, name: `Waterproofing in ${location.city}`, item: `https://roofshield.in${location.routePath}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://roofshieldwaterproofing.com" },
+          { "@type": "ListItem", position: 2, name: "Service Areas", item: "https://roofshieldwaterproofing.com/locations" },
+          { "@type": "ListItem", position: 3, name: `Waterproofing in ${location.city}`, item: `https://roofshieldwaterproofing.com${location.routePath}` },
         ],
       },
       {

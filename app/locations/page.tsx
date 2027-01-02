@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   title: "Waterproofing Service Areas in Delhi NCR | RoofShield",
   description:
     "RoofShield waterproofing service areas: Noida sectors, Indirapuram, Vaishali, Vasundhara, Greater Noida, East Delhi and Gurugram. Free inspection — call 8799761140.",
-  alternates: { canonical: "https://roofshield.in/locations" },
+  alternates: { canonical: "https://roofshieldwaterproofing.com/locations" },
   openGraph: {
     title: "Waterproofing Service Areas in Delhi NCR | RoofShield",
     description:
       "Find waterproofing services in your sector or locality across Noida, Ghaziabad, East Delhi and Gurugram.",
-    url: "https://roofshield.in/locations",
+    url: "https://roofshieldwaterproofing.com/locations",
     siteName: "RoofShield Waterproofing Solutions",
     type: "website",
   },
@@ -38,8 +38,8 @@ export default function LocationsIndexPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://roofshield.in" },
-      { "@type": "ListItem", position: 2, name: "Service Areas", item: "https://roofshield.in/locations" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://roofshieldwaterproofing.com" },
+      { "@type": "ListItem", position: 2, name: "Service Areas", item: "https://roofshieldwaterproofing.com/locations" },
     ],
   };
 

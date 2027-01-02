@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/api/", "/admin"],
     },
     sitemap: "https://roofshield.in/sitemap.xml",
-    host: "https://roofshield.in",
+    host: "https://roofshieldwaterproofing.com",
   };
 }

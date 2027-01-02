@@ -8,7 +8,7 @@ import { ALL_SERVICES } from "@/lib/services-data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
-  const baseUrl = "https://roofshield.in";
+  const baseUrl = "https://roofshieldwaterproofing.com";
   const currentDate = new Date();
 
   // Root Homepage

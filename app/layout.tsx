@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://roofshield.in"),
+  metadataBase: new URL("https://roofshieldwaterproofing.com"),
   title: {
     default: "RoofShield Waterproofing Solutions | Noida, Ghaziabad & Delhi NCR",
     template: "%s | RoofShield",

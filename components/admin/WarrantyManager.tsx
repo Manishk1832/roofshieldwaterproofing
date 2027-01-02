@@ -112,9 +112,9 @@ function printCertificate(cert: Certificate) {
         <div class="tagline">Waterproofing Solutions</div>
       </div>
       <div class="head-right">
-        <strong>+91 8799761140</strong> · info@roofshield.in<br/>
+        <strong>+91 8799761140</strong> · info@roofshieldwaterproofing.com<br/>
         Noida, Ghaziabad, Delhi NCR, India<br/>
-        <strong>roofshield.in</strong>
+        <strong>roofshieldwaterproofing.com</strong>
       </div>
     </div>
     <div class="stripe"></div>
@@ -137,7 +137,7 @@ function printCertificate(cert: Certificate) {
       </div>
     </div>
     <div class="foot">
-      <p class="verify"><strong>Verify this certificate</strong> anytime at <strong>roofshield.in</strong> using the
+      <p class="verify"><strong>Verify this certificate</strong> anytime at <strong>roofshieldwaterproofing.com</strong> using the
         certificate number and your registered phone number. Coverage is governed by the written project
         agreement and workmanship terms issued with this certificate.</p>
       <div class="seal"><strong>${esc(years)}</strong><span>Warranty</span></div>

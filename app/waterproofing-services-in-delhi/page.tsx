@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description: location.metaDescription,
   keywords: location.keywords,
   alternates: {
-    canonical: `https://roofshield.in${location.routePath}`,
+    canonical: `https://roofshieldwaterproofing.com${location.routePath}`,
   },
   openGraph: {
     title: location.metaTitle,
     description: location.metaDescription,
-    url: `https://roofshield.in${location.routePath}`,
+    url: `https://roofshieldwaterproofing.com${location.routePath}`,
     siteName: "RoofShield Waterproofing Solutions",
     type: "website",
     images: [

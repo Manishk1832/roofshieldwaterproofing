@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: DynamicLocationProps): Promis
     description: location.metaDescription,
     keywords: location.keywords,
     alternates: {
-      canonical: `https://roofshield.in${location.routePath}`,
+      canonical: `https://roofshieldwaterproofing.com${location.routePath}`,
     },
     openGraph: {
       title: location.metaTitle,

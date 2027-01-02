@@ -9,7 +9,7 @@ import { COMPANY_INFO } from "@/lib/datas";
 import { ALL_SERVICES } from "@/lib/services-data";
 import { SERVICE_SEO } from "@/lib/service-seo";
 
-const SITE_URL = "https://roofshield.in";
+const SITE_URL = "https://roofshieldwaterproofing.com";
 const AREAS = ["Noida", "Greater Noida", "Delhi", "Gurugram", "Ghaziabad"];
 
 export function generateStaticParams() {
