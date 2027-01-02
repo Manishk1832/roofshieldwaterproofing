@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Waterproofing contractor Noida",
   ],
   alternates: {
-    canonical: "https://roofshield.in",
+    canonical: "https://roofshieldwaterproofing.com",
   },
   openGraph: {
     title: "RoofShield Waterproofing Solutions | Advanced Waterproofing Engineering",
