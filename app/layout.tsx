@@ -24,8 +24,11 @@ export const metadata: Metadata = {
   description:
     "Advanced roof, terrace, wall seepage, basement, and industrial waterproofing engineering. Inspection-led diagnostics, elastomeric PU membranes, and PU injection grouting across Delhi NCR.",
   icons: {
-    icon: "/images/roofshield-logo.png",
-    apple: "/images/roofshield-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   authors: [{ name: "RoofShield Waterproofing Solutions" }],
   creator: "RoofShield Waterproofing Solutions",
