@@ -3,7 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["sequelize"],
+  // pg/pg-hstore must stay external too, otherwise Sequelize cannot load
+  // its Postgres dialect in the Vercel serverless bundle (sitemap 500).
+  serverExternalPackages: ["sequelize", "pg", "pg-hstore"],
   // Faster response: gzip/brotli compression + modern image formats.
   compress: true,
   poweredByHeader: false,
