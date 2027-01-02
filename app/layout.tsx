@@ -30,6 +30,24 @@ export const metadata: Metadata = {
   authors: [{ name: "RoofShield Waterproofing Solutions" }],
   creator: "RoofShield Waterproofing Solutions",
   publisher: "RoofShield Waterproofing Solutions",
+  keywords: [
+    "waterproofing services in Noida",
+    "terrace waterproofing Delhi NCR",
+    "roof leakage repair near me",
+    "wall seepage treatment",
+    "basement waterproofing",
+    "PU injection grouting",
+    "waterproofing contractors Greater Noida Gurugram Delhi Ghaziabad",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "RoofShield Waterproofing Solutions",
+    images: [{ url: "/images/site/roof-terrace.jpg", width: 1200, height: 630, alt: "RoofShield Waterproofing Solutions" }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+  other: { "geo.region": "IN-UP", "geo.placename": "Noida" },
   formatDetection: {
     telephone: true,
     address: true,
@@ -38,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#071a30",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -52,9 +70,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased light`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-800 selection:bg-electric-500/20 selection:text-electric-700">
+      <body className="min-h-full flex flex-col bg-white text-ink selection:bg-brand-orange/25">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <Suspense fallback={null}><AnalyticsConsent /></Suspense>
       </body>

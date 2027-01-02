@@ -1,34 +1,36 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { getLocationBySlug, ALL_LOCATION_SLUGS } from "@/lib/locationData";
 import {
-  getLocationBySlug,
-  ALL_LOCATION_SLUGS,
-} from "@/lib/locationData";
+  getAreaLocationBySlug,
+  getRelatedAreaLocations,
+  AREA_LOCATION_SLUGS,
+} from "@/lib/areaLocationData";
 import LocationPageTemplate from "@/components/locations/LocationPageTemplate";
 
 interface DynamicLocationProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
+
+// Only the city + area-cluster pages below exist; anything else is a 404,
+// so search engines never see thin auto-generated location URLs.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return ALL_LOCATION_SLUGS.map((slug) => ({
-    slug,
-  }));
+  return [...ALL_LOCATION_SLUGS, ...AREA_LOCATION_SLUGS].map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: DynamicLocationProps): Promise<Metadata> {
+function findLocation(slug: string) {
+  return getLocationBySlug(slug) ?? getAreaLocationBySlug(slug);
+}
+
+export async function generateMetadata({ params }: DynamicLocationProps): Promise<Metadata> {
   const { slug } = await params;
-  const location = getLocationBySlug(slug);
+  const location = findLocation(slug);
 
   if (!location) {
-    return {
-      title: "Location Not Found | RoofShield",
-    };
+    return { title: "Location Not Found | RoofShield" };
   }
 
   return {
@@ -46,25 +48,32 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/images/hero-poster.svg",
+          url: location.image ?? "/images/site/building.jpg",
           width: 1200,
           height: 630,
           alt: location.heroHeadline,
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: location.metaTitle,
+      description: location.metaDescription,
+    },
   };
 }
 
-export default async function DynamicLocationPage({
-  params,
-}: DynamicLocationProps) {
+export default async function DynamicLocationPage({ params }: DynamicLocationProps) {
   const { slug } = await params;
-  const location = getLocationBySlug(slug);
+  const location = findLocation(slug);
 
   if (!location) {
     notFound();
   }
 
-  return <LocationPageTemplate location={location} />;
+  const relatedLocations = location.group
+    ? getRelatedAreaLocations(location)
+    : undefined;
+
+  return <LocationPageTemplate location={location} relatedLocations={relatedLocations} />;
 }

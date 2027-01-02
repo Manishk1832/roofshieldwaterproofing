@@ -129,7 +129,7 @@ export default function ContactSection({
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-electric-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="site-container relative z-10">
         <div className="contact-content-box grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Conversion Copy & Direct Channels */}
           <div className="lg:col-span-5 space-y-8">

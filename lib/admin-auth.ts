@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { jwtVerify, SignJWT } from "jose";
 import { QueryTypes, type Transaction } from "sequelize";
 import { sequelize } from "@/lib/db";
@@ -18,6 +18,16 @@ export async function createAdminSession(identity: AdminIdentity) {
 }
 
 export async function getAdminIdentity(): Promise<AdminIdentity | null> {
+  // Local development only: opening the dashboard from localhost in dev
+  // mode skips the login page so the owner can review it directly.
+  // Hard-disabled in production and for non-localhost hosts (LAN/proxy),
+  // so this can never bypass login on the deployed site.
+  if (process.env.NODE_ENV === "development") {
+    const host = (await headers()).get("host") ?? "";
+    if (/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) {
+      return { id: "dev-admin", name: "Dev Admin", email: "dev@localhost", role: "super_admin", permissions: ["*"] };
+    }
+  }
   if ((!secretValue || secretValue.length < 32) && process.env.NODE_ENV === "production") return null;
   const jar = await cookies();
   const token = jar.get(COOKIE_NAME)?.value;

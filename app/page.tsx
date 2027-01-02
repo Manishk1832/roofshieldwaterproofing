@@ -2,17 +2,25 @@ import React from "react";
 import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroVideo from "@/components/sections/HeroVideo";
-import TrustSection from "@/components/sections/TrustSection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import ProblemSolutionSection from "@/components/sections/ProblemSolutionSection";
-import ProcessSection from "@/components/sections/ProcessSection";
-import IndustriesSection from "@/components/sections/IndustriesSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
+import {
+  BrandStrip,
+  Faq,
+  FinalCta,
+  Hero,
+  Industries,
+  ProblemSolution,
+  Process,
+  Projects,
+  Services,
+  Trust,
+  WarrantyVerify,
+  WhyUs,
+} from "@/components/sections/HomeSections";
 import GallerySection from "@/components/sections/GallerySection";
-import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
-import ReviewsFaqSection from "@/components/sections/ReviewsFaqSection";
-import BrandLogosSection from "@/components/sections/BrandLogosSection";
+import AllServices from "@/components/sections/AllServices";
+import BeforeAfter from "@/components/sections/BeforeAfter";
+import SocialSection from "@/components/sections/SocialSection";
+import DrFixitShowcase from "@/components/sections/DrFixitShowcase";
 import GoogleMapSection from "@/components/sections/GoogleMapSection";
 import ContactSection from "@/components/sections/ContactSection";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -91,7 +99,9 @@ export default function HomePage() {
         "currenciesAccepted": "INR",
         "paymentAccepted": "Cash, Bank Transfer, UPI",
         "areaServed": ["Noida", "Ghaziabad", "Delhi", "Gurugram", "Greater Noida"],
-        "openingHours": "Mo-Sa 08:00-19:30"
+        "openingHours": "Mo-Sa 08:00-19:30",
+        "hasMap": COMPANY_INFO.googleBusinessUrl,
+        "sameAs": [COMPANY_INFO.googleBusinessUrl, COMPANY_INFO.facebookUrl, COMPANY_INFO.instagramUrl, COMPANY_INFO.youtubeUrl]
       }
     ]
   };
@@ -106,45 +116,27 @@ export default function HomePage() {
       <Navbar />
 
       <main className="relative flex-grow">
-        {/* Section 1: Cinematic Hero with Scroll-Controlled Video */}
-        <HeroVideo />
-
-        {/* Section 1.5: Certified Application Partners & Brand Logos Auto-Scroll */}
-        <BrandLogosSection />
-
-        {/* Section 2: Trust and Expertise */}
-        <TrustSection />
-
-        {/* Section 3: Our Waterproofing Services (6 cards) */}
-        <ServicesSection />
-
-        {/* Section 4: The Problem and Solution (Interactive Slider) */}
-        <ProblemSolutionSection />
-
-        {/* Section 5: Our Waterproofing Process (5 Steps) */}
-        <ProcessSection />
-
-        {/* Section 6: Industries We Protect (Includes Three.js 3D Scene) */}
-        <IndustriesSection />
-
-        {/* Section 7: Featured Projects and Case Studies */}
-        <ProjectsSection />
-
-        {/* Section 7.5: Recent on-site work gallery */}
+        {/* Homepage UI designed from scratch (HomeSections.tsx).
+            Gallery, map and the lead form keep their existing logic. */}
+        <Hero />
+        <BrandStrip />
+        <Trust />
+        <BeforeAfter />
+        <Services />
+        <AllServices />
+        <ProblemSolution />
+        <Process />
+        <Industries />
+        <Projects />
         <GallerySection />
-
-        {/* Section 8: Why Choose RoofShield */}
-        <WhyChooseUsSection />
-
-        {/* Section 9: Customer Reviews and FAQs */}
-        <ReviewsFaqSection />
-
-        {/* Interactive Google Map: 4 Regional Service Locations (Noida, Gurugram, Ghaziabad, Delhi) */}
+        <WhyUs />
+        <Faq />
+        <WarrantyVerify />
         <GoogleMapSection />
-
-        {/* Section 10: Contact and Lead Generation */}
+        <DrFixitShowcase />
+        <SocialSection />
+        <FinalCta />
         <ContactSection defaultLocation="Noida" sourceSlug="homepage" />
-        
       </main>
 
       <Footer />

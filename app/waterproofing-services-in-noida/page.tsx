@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-poster.svg",
+        url: "/images/site/building.jpg",
         width: 1200,
         height: 630,
         alt: location.heroHeadline,

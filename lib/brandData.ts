@@ -2,6 +2,12 @@
  * Brand & Application Partners Data
  * Central data source for all waterproofing chemical brand partners,
  * logos, specifications, slide configurations, and trust guarantees.
+ *
+ * Logos are the brands' actual logos (never redrawn/AI-generated):
+ * Pidilite & Dr. Fixit from assets.pidilite.com, STP from stpltd.com,
+ * Asian Paints / Fosroc / Sika / Berger / Master Builders Solutions
+ * from their official logo files via Wikimedia Commons. Trademarks
+ * belong to their owners; RoofShield is the applicator.
  */
 
 export interface BrandItem {
@@ -56,7 +62,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "Asian Paints",
     category: "SmartCare Elastomeric PU & Waterproofing",
     specialization: "Elastomeric liquid membranes & moisture barriers",
-    svgPath: "/images/logos/asian-paints.svg",
+    svgPath: "/images/logos/asian-paints.png",
     aspectWidth: 280,
     aspectHeight: 84,
     highlightText: "SmartCare Certified Applicator",
@@ -68,7 +74,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "Pidilite",
     category: "Specialty Bonding & Polymer Admixtures",
     specialization: "Polymer-modified mortars & structural adhesives",
-    svgPath: "/images/logos/pidilite.svg",
+    svgPath: "/images/logos/pidilite.png",
     aspectWidth: 260,
     aspectHeight: 84,
     highlightText: "Authorized Polymer Application",
@@ -80,7 +86,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "FOSROC",
     category: "Conbextra Grouting & Nitoproof Coatings",
     specialization: "Non-shrink structural grouts & elastomeric PU",
-    svgPath: "/images/logos/fosroc.svg",
+    svgPath: "/images/logos/fosroc.png",
     aspectWidth: 200,
     aspectHeight: 84,
     highlightText: "Industrial Heavy-Duty Solutions",
@@ -92,7 +98,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "Sika",
     category: "Polyurea & Sikalastic Liquid Membranes",
     specialization: "Cold-applied polyurethane & fast-cure polyurea",
-    svgPath: "/images/logos/sika.svg",
+    svgPath: "/images/logos/sika.png",
     aspectWidth: 190,
     aspectHeight: 84,
     highlightText: "Swiss Precision Waterproofing",
@@ -104,7 +110,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "STP Limited",
     category: "ShaliUrethane & Tarfelt Bituminous Systems",
     specialization: "APP modified membranes & polyurethane liquid coats",
-    svgPath: "/images/logos/stp-limited.svg",
+    svgPath: "/images/logos/stp-limited.png",
     aspectWidth: 220,
     aspectHeight: 84,
     highlightText: "Over 85 Years of Infrastructure Heritage",
@@ -116,7 +122,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "DR. FIXIT",
     category: "Pidifin 2K, FastFlex & Crack-X Sealants",
     specialization: "2-component acrylic polymer & PU injection grouts",
-    svgPath: "/images/logos/dr-fixit.svg",
+    svgPath: "/images/logos/dr-fixit.png",
     aspectWidth: 240,
     aspectHeight: 84,
     highlightText: "India's Waterproofing Standard",
@@ -128,7 +134,7 @@ export const PARTNER_BRANDS: BrandItem[] = [
     name: "Berger HomeShield",
     category: "Scientific Moisture Metre & PU Solutions",
     specialization: "Scientific moisture diagnosis & waterproofing topcoats",
-    svgPath: "/images/logos/berger.svg",
+    svgPath: "/images/logos/berger.png",
     aspectWidth: 240,
     aspectHeight: 84,
     highlightText: "Scientific Waterproofing Systems",

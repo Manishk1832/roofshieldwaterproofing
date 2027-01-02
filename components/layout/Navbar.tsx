@@ -1,250 +1,178 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  FiPhoneCall,
-  FiMenu,
-  FiX,
-  FiChevronDown,
-  FiMapPin,
-} from "react-icons/fi";
+import { FiChevronDown, FiClock, FiMapPin, FiMenu, FiPhoneCall, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa6";
 import { COMPANY_INFO, NAV_LINKS, NAV_LOCATIONS } from "@/lib/datas";
 
+/**
+ * RoofShield header, designed from scratch:
+ * navy utility bar (contact facts) + clean white sticky nav.
+ * Orange is reserved for the one conversion action.
+ */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [locationDropdownOpen, setLocationDropdownOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [locationsOpen, setLocationsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = NAV_LINKS;
-  const locations = NAV_LOCATIONS;
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm py-3"
-          : "bg-gradient-to-b from-white/95 via-white/80 to-transparent py-4 xl:py-5"
-      }`}
-    >
-      <div className="w-full max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4">
-        {/* Brand Logo & Tagline */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="relative w-9 h-11 sm:w-10 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
-            <Image
-              src="/images/roofshield-logo.png"
-              alt="RoofShield Waterproofing Solutions Logo"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-lg sm:text-xl xl:text-2xl tracking-tight text-slate-900 flex items-center gap-1 leading-none">
-              ROOF<span className="text-electric-600">SHIELD</span>
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Utility bar */}
+      <div className="hidden bg-navy-950 text-[12.5px] text-slate-300 md:block 2xl:text-[13px]">
+        <div className="site-container flex h-9 items-center justify-between">
+          <p className="flex items-center gap-2">
+            <FiMapPin className="text-brand-orange" />
+            {COMPANY_INFO.primaryServiceAreas}
+          </p>
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2">
+              <FiClock className="text-electric-400" /> {COMPANY_INFO.operatingHours}
             </span>
-            <span className="text-[9px] sm:text-[10px] tracking-widest text-slate-500 font-semibold uppercase mt-0.5">
-              Waterproofing Solutions
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Navigation Links (Optimized for Large & Widescreen Devices) */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2 2xl:gap-4 text-xs xl:text-sm font-semibold text-slate-700">
-          <Link
-            href="/"
-            className="px-3 py-2 rounded-lg hover:text-electric-600 hover:bg-slate-100 transition-colors whitespace-nowrap"
-          >
-            Home
-          </Link>
-
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="px-2.5 xl:px-3 py-2 rounded-lg hover:text-electric-600 hover:bg-slate-100 transition-colors whitespace-nowrap"
-            >
-              {link.name}
+            <a href={COMPANY_INFO.phoneTel} className="font-semibold text-white transition hover:text-brand-orange">
+              {COMPANY_INFO.phone}
             </a>
-          ))}
-
-          {/* Location Dropdown with Bridge to prevent hover closing */}
-          <div
-            className="relative"
-            onMouseEnter={() => setLocationDropdownOpen(true)}
-            onMouseLeave={() => setLocationDropdownOpen(false)}
-          >
-            <button
-              aria-expanded={locationDropdownOpen}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-slate-700 hover:text-electric-600 hover:bg-slate-100 transition-colors whitespace-nowrap"
-            >
-              <FiMapPin className="text-brand-orange text-sm shrink-0" />
-              <span>Locations</span>
-              <FiChevronDown
-                className={`text-xs transition-transform duration-200 ${
-                  locationDropdownOpen ? "rotate-180 text-electric-600" : ""
-                }`}
-              />
-            </button>
-
-            {locationDropdownOpen && (
-              <div className="absolute top-full left-0 pt-2 w-72 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="p-2 rounded-2xl shadow-xl border border-slate-200 bg-white/98 backdrop-blur-xl">
-                  <div className="px-3 py-2 text-[10px] uppercase font-bold text-slate-500 tracking-wider border-b border-slate-100">
-                    Delhi NCR Service Corridors
-                  </div>
-                  <div className="py-1">
-                    {locations.map((loc) => (
-                      <Link
-                        key={loc.name}
-                        href={loc.href}
-                        className="block px-3 py-2.5 rounded-xl hover:bg-sky-50 transition-all group"
-                      >
-                        <div className="text-sm font-bold text-slate-900 group-hover:text-electric-600 flex items-center justify-between">
-                          <span>{loc.name}</span>
-                          <span className="text-[10px] text-brand-orange uppercase font-semibold">View →</span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5 truncate">
-                          {loc.label}
-                        </p>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
-        </nav>
-
-        {/* Desktop Header CTAs */}
-        <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-          {/* Direct Phone Call */}
-          <a
-            href={COMPANY_INFO.phoneTel}
-            className="flex items-center gap-2 text-xs xl:text-sm font-semibold text-slate-800 hover:text-electric-600 transition-colors py-2 px-3 xl:px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 border border-slate-200 whitespace-nowrap"
-          >
-            <div className="w-6 h-6 rounded-full bg-electric-500/15 flex items-center justify-center text-electric-600 shrink-0">
-              <FiPhoneCall className="text-xs text-brand-orange" />
-            </div>
-            <span>{COMPANY_INFO.phone}</span>
-          </a>
-
-          {/* WhatsApp Quick Trigger */}
-          <a
-            href={COMPANY_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Chat on WhatsApp"
-            className="hidden 2xl:flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 transition-all shadow-sm"
-          >
-            <FaWhatsapp className="text-lg" />
-          </a>
-
-          {/* Prominent Orange CTA */}
-          <a
-            href="#contact"
-            className="px-4 xl:px-6 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white font-bold text-xs xl:text-sm shadow-md shadow-brand-orange/20 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
-          >
-            Get Free Inspection
-          </a>
-        </div>
-
-        {/* Mobile Header Toggle */}
-        <div className="flex items-center gap-2.5 lg:hidden">
-          <a
-            href={COMPANY_INFO.phoneTel}
-            aria-label="Call RoofShield"
-            className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-brand-orange border border-slate-200"
-          >
-            <FiPhoneCall className="text-sm" />
-          </a>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-            className="p-2 rounded-xl text-slate-800 hover:text-slate-900 bg-slate-100 border border-slate-200"
-          >
-            {mobileMenuOpen ? <FiX className="text-xl" /> : <FiMenu className="text-xl" />}
-          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bg-white/98 backdrop-blur-2xl border-b border-slate-200 shadow-2xl py-6 px-6 space-y-4 max-h-[85vh] overflow-y-auto">
-          <div className="flex flex-col space-y-2.5">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-semibold text-slate-900 py-1"
-            >
-              Home
-            </Link>
+      {/* Main nav */}
+      <div
+        className={`border-b bg-white/95 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled ? "border-slate-200 shadow-[0_12px_36px_-20px_rgba(4,16,31,0.45)]" : "border-transparent"
+        }`}
+      >
+        <div className="site-container flex h-[64px] items-center justify-between gap-3 sm:h-[72px] sm:gap-4 2xl:h-[84px]">
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="RoofShield home">
+            <span className="relative block h-10 w-9 sm:h-12 sm:w-10 2xl:h-14 2xl:w-12">
+              <Image src="/images/roofshield-logo.png" alt="RoofShield logo" fill priority className="object-contain" />
+            </span>
+            <span className="leading-none">
+              <span className="block text-[18px] font-extrabold sm:text-[21px] 2xl:text-[25px] tracking-tight text-navy-900">
+                ROOF<span className="text-electric-600">SHIELD</span>
+              </span>
+              <span className="mt-1 block text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-[0.22em] 2xl:text-[11px] text-slate-500">
+                Waterproofing Solutions
+              </span>
+            </span>
+          </Link>
 
-            {navLinks.map((link) => (
+          <nav className="hidden flex-1 items-center justify-center gap-0.5 whitespace-nowrap text-[13.5px] font-semibold text-slate-700 xl:flex 2xl:gap-1.5 2xl:text-[15px]" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base text-slate-700 hover:text-electric-600 py-1 transition-colors"
+                className="rounded-full px-3 py-2 transition hover:bg-mist hover:text-navy-900 2xl:px-4"
               >
                 {link.name}
               </a>
             ))}
-
-            <div className="pt-3 border-t border-slate-200">
-              <span className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                Service Corridors
-              </span>
-              <div className="grid grid-cols-2 gap-2 mt-2">
-                {locations.map((loc) => (
-                  <Link
-                    key={loc.name}
-                    href={loc.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="text-xs px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 hover:text-electric-600"
-                  >
-                    {loc.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-col gap-3">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white font-bold text-center shadow-md shadow-brand-orange/20 text-sm"
+            <div
+              className="relative"
+              onMouseEnter={() => setLocationsOpen(true)}
+              onMouseLeave={() => setLocationsOpen(false)}
+            >
+              <button
+                type="button"
+                aria-expanded={locationsOpen}
+                className="flex items-center gap-1.5 rounded-full px-3 py-2 transition hover:bg-mist hover:text-navy-900 2xl:px-4"
               >
-                Get Free Inspection
-              </a>
-
-              <a
-                href={COMPANY_INFO.phoneTel}
-                className="w-full py-3 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-center flex items-center justify-center gap-2 text-sm"
-              >
-                <FiPhoneCall className="text-brand-orange" />
-                <span>Call {COMPANY_INFO.phone}</span>
-              </a>
+                Locations
+                <FiChevronDown className={`text-xs transition-transform ${locationsOpen ? "rotate-180" : ""}`} />
+              </button>
+              {locationsOpen && (
+                <div className="absolute left-0 top-full w-80 pt-3">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_28px_60px_-24px_rgba(4,16,31,0.45)]">
+                    <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                      Delhi NCR service areas
+                    </p>
+                    {NAV_LOCATIONS.map((loc) => (
+                      <Link key={loc.name} href={loc.href} className="group block rounded-xl px-3 py-2.5 transition hover:bg-mist">
+                        <span className="flex items-center justify-between text-[14px] font-bold text-navy-900">
+                          {loc.name}
+                          <span className="text-[11px] font-bold text-brand-orange opacity-0 transition group-hover:opacity-100">View →</span>
+                        </span>
+                        <span className="mt-0.5 block truncate text-[12px] font-medium text-slate-500">{loc.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
+            <a
+              href={COMPANY_INFO.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-lg text-emerald-600 transition hover:bg-emerald-600 hover:text-white"
+            >
+              <FaWhatsapp />
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full bg-brand-orange px-6 py-3 text-[14px] font-bold 2xl:px-7 2xl:py-3.5 2xl:text-[15px] text-white shadow-[0_14px_28px_-12px_rgba(249,109,43,0.8)] transition hover:-translate-y-0.5 hover:bg-brand-orange-hover"
+            >
+              Get Free Inspection
+            </a>
+          </div>
+
+          <div className="ml-auto flex items-center gap-2 lg:hidden">
+            <a
+              href={COMPANY_INFO.phoneTel}
+              aria-label="Call RoofShield"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-orange-light text-brand-orange"
+            >
+              <FiPhoneCall />
+            </a>
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-mist text-xl text-navy-900"
+            >
+              {menuOpen ? <FiX /> : <FiMenu />}
+            </button>
           </div>
         </div>
-      )}
+
+        {menuOpen && (
+          <div className="border-t border-slate-100 bg-white px-5 pb-6 pt-3 lg:hidden">
+            <nav className="grid gap-1 text-[15px] font-semibold text-slate-800" aria-label="Mobile">
+              {NAV_LINKS.map((link) => (
+                <a key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-2.5 hover:bg-mist">
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+            <p className="mb-2 mt-4 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Service areas</p>
+            <div className="grid grid-cols-2 gap-2">
+              {NAV_LOCATIONS.map((loc) => (
+                <Link key={loc.name} href={loc.href} onClick={() => setMenuOpen(false)} className="rounded-xl border border-slate-200 px-3 py-2.5 text-[13px] font-semibold text-navy-900">
+                  {loc.name}
+                </Link>
+              ))}
+            </div>
+            <a href="#contact" onClick={() => setMenuOpen(false)} className="mt-5 block rounded-full bg-brand-orange py-3.5 text-center text-[15px] font-bold text-white">
+              Get Free Inspection
+            </a>
+            <a href={COMPANY_INFO.phoneTel} className="mt-3 block rounded-full border border-slate-200 py-3.5 text-center text-[15px] font-bold text-navy-900">
+              Call {COMPANY_INFO.phone}
+            </a>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

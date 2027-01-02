@@ -5,21 +5,37 @@ import { FiArrowUpRight, FiImage } from "react-icons/fi";
 
 type GalleryImage = { id: string; imageUrl: string; caption: string; altText: string };
 
+
+// RoofShield's own project photos (from the RoofShield Google Business
+// Profile, cropped and optimised 2027-01-02). Photos added through the admin
+// gallery (/api/gallery) automatically replace these when present.
+const TEMPORARY_GALLERY: GalleryImage[] = [
+  { id: "w2", imageUrl: "/images/gallery/work-2.jpg", caption: "Terrace waterproofing", altText: "RoofShield terrace waterproofing with checkered coating finish" },
+  { id: "w6", imageUrl: "/images/gallery/work-6.jpg", caption: "Coating application on site", altText: "RoofShield team applying waterproof coating" },
+  { id: "w4", imageUrl: "/images/gallery/work-4.jpg", caption: "Bathroom waterproofing", altText: "RoofShield bathroom waterproofing coating" },
+  { id: "w9", imageUrl: "/images/gallery/work-9.jpg", caption: "Terrace coating in progress", altText: "Worker applying terrace waterproof coating" },
+  { id: "w1", imageUrl: "/images/gallery/work-1.jpg", caption: "Balcony waterproofing", altText: "Freshly coated balcony floor waterproofing" },
+  { id: "w5", imageUrl: "/images/gallery/work-5.jpg", caption: "Finished terrace coating", altText: "Completed RoofShield terrace waterproofing" },
+  { id: "w3", imageUrl: "/images/gallery/work-3.jpg", caption: "Balcony coating work", altText: "Balcony waterproofing work in progress" },
+  { id: "w7", imageUrl: "/images/gallery/work-7.jpg", caption: "Roof waterproofing", altText: "RoofShield roof waterproofing coating" },
+  { id: "w8", imageUrl: "/images/gallery/work-8.jpg", caption: "Bathroom leakage repair", altText: "Bathroom plumbing leakage repair work" },
+];
+
 export default function GallerySection() {
-  const [images, setImages] = useState<GalleryImage[]>([]);
+  const [images, setImages] = useState<GalleryImage[]>(TEMPORARY_GALLERY);
 
   useEffect(() => {
     let active = true;
     fetch("/api/gallery", { cache: "no-store" })
       .then((response) => response.json())
-      .then((body: { images?: GalleryImage[] }) => { if (active) setImages(body.images || []); })
+      .then((body: { images?: GalleryImage[] }) => { if (active && body.images?.length) setImages(body.images); })
       .catch(() => undefined);
     return () => { active = false; };
   }, []);
 
   return (
     <section id="gallery" className="overflow-hidden border-y border-slate-200 bg-white py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[.16em] text-orange-800"><FiImage/>Work Gallery</span>
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">On-site work, <span className="text-gradient-electric">in focus.</span></h2>

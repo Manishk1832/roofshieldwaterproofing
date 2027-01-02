@@ -69,7 +69,7 @@ export default function BrandLogosSection() {
 
         {/* Showcase Container (Matching Reference Image Layout with Auto-Scroll & Pagination Dots) */}
         <div
-          className="relative w-full max-w-6xl mx-auto bg-white rounded-2xl shadow-xl p-6 sm:p-10 border border-slate-200 transition-all duration-300"
+          className="brand-logo-panel relative w-full max-w-6xl mx-auto bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-slate-200 transition-all duration-300"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -153,7 +153,7 @@ export default function BrandLogosSection() {
             <span className="text-electric-600 font-bold">All {PARTNER_BRANDS.length} Certified Brands</span>
           </div>
 
-          <div className="relative overflow-hidden marquee-mask py-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div className="brand-logo-panel relative overflow-hidden marquee-mask py-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
             <div className="animate-marquee-scroll flex items-center gap-8 sm:gap-12">
               {PARTNER_BRANDS.concat(PARTNER_BRANDS).map((brand, i) => (
                 <div

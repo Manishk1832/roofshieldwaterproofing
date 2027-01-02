@@ -14,6 +14,9 @@
 # testing
 /coverage
 
+# local dev data (warranty demo fallback)
+/data/
+
 # next.js
 /.next/
 /out/
@@ -24,6 +27,9 @@
 # misc
 .DS_Store
 *.pem
+*.tmp
+*.TMP
+~*.tmp
 
 # debug
 npm-debug.log*
@@ -33,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

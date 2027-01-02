@@ -13,6 +13,10 @@ export interface LocationData {
   slug: string;
   routePath: string;
   city: string;
+  /** Area-cluster pages only: parent region, e.g. "Ghaziabad". */
+  group?: string;
+  /** Hero image override; city pages fall back to the template map. */
+  image?: string;
   heroHeadline: string;
   heroSubheadline: string;
   heroCta: string;

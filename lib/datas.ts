@@ -30,7 +30,7 @@ import { HiOutlineClipboardDocumentCheck } from "react-icons/hi2";
 export const COMPANY_INFO = {
   name: "RoofShield",
   fullName: "RoofShield Waterproofing Solutions",
-  legalName: "RoofShield Waterproofing Solutions Pvt. Ltd.",
+  legalName: "RoofShield Waterproofing Solutions",
   tagline: "Protecting Every Roof. Building a Stronger Tomorrow.",
   establishedYear: 2026,
   phone: "+91 8799761140",
@@ -41,9 +41,14 @@ export const COMPANY_INFO = {
   whatsappUrl: "https://wa.me/918799761140",
   email: "info@roofshield.in",
   address: "Noida, Ghaziabad, Delhi NCR, India",
-  operatingHours: "Mon–Sat: 8:00 AM – 7:30 PM",
+  operatingHours: "Open daily: 7:00 AM – 11:00 PM",
   primaryServiceAreas: "Noida, Ghaziabad, Delhi, Gurugram, Greater Noida & Delhi NCR",
   websiteUrl: "https://roofshield.in",
+  googleBusinessUrl: "https://maps.app.goo.gl/qFLMTqTownmqAUgc6",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61594772297355",
+  instagramUrl: "https://www.instagram.com/roofshieldwaterproofing/reels/?hl=en",
+  youtubeUrl: "https://www.youtube.com/@RoofShieldWaterproofing",
+  googleMapsUrl: "https://maps.app.goo.gl/GbwRXFSZDhWob4XZ6",
   logoPath: "/images/roofshield-logo.png",
   disclaimer:
     "RoofShield Waterproofing Solutions provides verified on-site inspection before issuing firm quotations. Treatment specifications, duration, and workmanship guarantees are governed by physical substrate testing, joint conditions, and the written project agreement. We do not make generic \"eternal warranty\" claims.",
@@ -71,6 +76,7 @@ export const NAV_LINKS: NavLink[] = [
   { name: "Projects", href: "#projects" },
   { name: "Why Us", href: "#why-us" },
   { name: "FAQs", href: "#faqs" },
+  { name: "Verify Warranty", href: "#verify-warranty" },
 ];
 
 export const NAV_LOCATIONS: NavLocation[] = [
@@ -94,6 +100,16 @@ export const NAV_LOCATIONS: NavLocation[] = [
     href: "/waterproofing-services-in-greater-noida",
     label: "Noida Extension, Gaur City",
   },
+  {
+    name: "Ghaziabad",
+    href: "/waterproofing-services-in-ghaziabad",
+    label: "Indirapuram, Vaishali, Vasundhara",
+  },
+  {
+    name: "East Delhi",
+    href: "/waterproofing-services-in-east-delhi",
+    label: "Mayur Vihar, Preet Vihar, Laxmi Nagar",
+  },
 ];
 
 export const FOOTER_SERVICE_LINKS = [
@@ -106,12 +122,13 @@ export const FOOTER_SERVICE_LINKS = [
 ];
 
 export const FOOTER_COMPANY_LINKS = [
-  { name: "Problem & Diagnosis", href: "#problem-solution" },
-  { name: "5-Step Engineering Workflow", href: "#process" },
-  { name: "Industries We Protect", href: "#industries" },
-  { name: "Projects & Case Studies", href: "#projects" },
-  { name: "Why Choose RoofShield", href: "#why-us" },
-  { name: "Waterproofing FAQs", href: "#faqs" },
+  { name: "About Us", href: "/about-us" },
+  { name: "Contact Us", href: "/contact-us" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Problem & Diagnosis", href: "/#problem-solution" },
+  { name: "5-Step Engineering Workflow", href: "/#process" },
+  { name: "Why Choose RoofShield", href: "/#why-us" },
+  { name: "Waterproofing FAQs", href: "/#faqs" },
 ];
 
 // ==========================================
@@ -780,7 +797,7 @@ export const REVIEWS_FAQ_DATA = {
     boxTitle: "Verified Reviews from Delhi NCR Property Owners",
     boxDescription:
       "RoofShield collects verified client evaluations directly on our official Google Business Profile following completed handover inspections.",
-    googleMapsUrl: "https://maps.google.com",
+    googleMapsUrl: "https://maps.app.goo.gl/qFLMTqTownmqAUgc6",
     googleCta: "View Google Business Profile",
     referencesCta: "Request Client References",
     complianceNote:

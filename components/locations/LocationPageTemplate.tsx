@@ -1,328 +1,299 @@
-"use client";
-
-import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { LocationData, LOCATIONS } from "@/lib/locationData";
+import dynamic from "next/dynamic";
+import { FiArrowRight, FiCheck, FiChevronRight, FiMapPin, FiPhoneCall, FiShield } from "react-icons/fi";
+import type { LocationData } from "@/lib/locationData";
+import { LOCATIONS } from "@/lib/locationData";
+import { AREA_LOCATIONS } from "@/lib/areaLocationData";
+import { COMPANY_INFO } from "@/lib/datas";
+import { ALL_SERVICES } from "@/lib/services-data";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroVideo from "@/components/sections/HeroVideo";
-import BrandLogosSection from "@/components/sections/BrandLogosSection";
-import GoogleMapSection from "@/components/sections/GoogleMapSection";
-import ProcessSection from "@/components/sections/ProcessSection";
-import IndustriesSection from "@/components/sections/IndustriesSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import WhyChooseUsSection from "@/components/sections/WhyChooseUsSection";
-import ContactSection from "@/components/sections/ContactSection";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import MobileCallBar from "@/components/ui/MobileCallBar";
-import LocationBreadcrumbs from "@/components/locations/LocationBreadcrumbs";
-import {
-  FiMapPin,
-  FiAlertTriangle,
-  FiChevronDown,
-  FiCheckCircle,
-  FiArrowRight,
-} from "react-icons/fi";
-import { FaTemperatureHigh } from "react-icons/fa6";
 
-interface LocationPageProps {
+// Lead form is the only heavy client piece — load it lazily, below the fold.
+const ContactSection = dynamic(() => import("@/components/sections/ContactSection"), {
+  loading: () => <div className="section-pad bg-white" aria-hidden="true" />,
+});
+
+const CITY_IMAGE: Record<string, string> = {
+  noida: "/images/site/building.jpg",
+  delhi: "/images/site/facade.jpg",
+  gurugram: "/images/site/industrial.jpg",
+  "greater-noida": "/images/site/roof-terrace.jpg",
+  ghaziabad: "/images/site/building.jpg",
+};
+
+/**
+ * Location landing page — server-rendered, consistent with the homepage
+ * design system (site-container, section-pad, same headings/cards).
+ * No video hero, no eager map iframe, no client JS except navbar + lead form.
+ */
+export default function LocationPageTemplate({
+  location,
+  relatedLocations,
+}: {
   location: LocationData;
-}
-
-export default function LocationPageTemplate({ location }: LocationPageProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const otherLocations = Object.values(LOCATIONS).filter(
-    (l) => l.slug !== location.slug
+  relatedLocations?: LocationData[];
+}) {
+  // City pages link to the other cities + the Ghaziabad / East Delhi hubs;
+  // area-cluster pages pass their same-region neighbours instead, so no
+  // page ends up with dozens of internal links.
+  const hubLocations = AREA_LOCATIONS.filter(
+    (l) => l.slug === "ghaziabad" || l.slug === "east-delhi",
   );
+  // City pages also link down to their own area-cluster pages.
+  const CITY_GROUP: Record<string, string> = {
+    noida: "Noida",
+    delhi: "East Delhi",
+    gurugram: "Gurugram",
+    "greater-noida": "Greater Noida",
+  };
+  const ownAreaPages = AREA_LOCATIONS.filter(
+    (l) => l.group === CITY_GROUP[location.slug],
+  );
+  const otherLocations =
+    relatedLocations && relatedLocations.length > 0
+      ? relatedLocations
+      : [...Object.values(LOCATIONS), ...hubLocations, ...ownAreaPages].filter(
+          (l) => l.slug !== location.slug,
+        );
+  const heroImage =
+    location.image ?? CITY_IMAGE[location.slug] ?? "/images/site/roof-terrace.jpg";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        name: "RoofShield Waterproofing Solutions",
+        url: `https://roofshield.in${location.routePath}`,
+        telephone: COMPANY_INFO.phone,
+        email: COMPANY_INFO.email,
+        areaServed: [
+          { "@type": "City", name: location.city },
+          ...location.coverageAreas.map((area) => ({ "@type": "Place", name: area })),
+        ],
+        openingHours: "Mo-Su 07:00-23:00",
+        sameAs: [COMPANY_INFO.googleBusinessUrl],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://roofshield.in" },
+          { "@type": "ListItem", position: 2, name: "Service Areas", item: "https://roofshield.in/locations" },
+          { "@type": "ListItem", position: 3, name: `Waterproofing in ${location.city}`, item: `https://roofshield.in${location.routePath}` },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: location.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
+      <main>
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-navy-950 pb-16 pt-[120px] md:pt-[156px] 2xl:pt-[168px]">
+          <Image src={heroImage} alt={`Waterproofing services in ${location.city}`} fill priority sizes="100vw" className="object-cover opacity-25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-900/50" />
+          <div className="site-container relative">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-slate-300">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <FiChevronRight className="text-slate-500" />
+              <Link href="/locations" className="hover:text-white">Service Areas</Link>
+              <FiChevronRight className="text-slate-500" />
+              <span className="text-brand-orange">Waterproofing in {location.city}</span>
+            </nav>
+            <p className="mt-8 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-electric-300">
+              <span className="h-px w-8 bg-brand-orange" /> <FiMapPin className="text-brand-orange" /> {location.city} · Delhi NCR
+            </p>
+            <h1 className="mt-4 max-w-3xl text-balance text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
+              {location.heroHeadline}
+            </h1>
+            <p className="mt-5 max-w-2xl text-[15.5px] leading-relaxed text-slate-200">{location.heroSubheadline}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" className="rounded-full bg-brand-orange px-7 py-3.5 text-[14.5px] font-bold text-white transition hover:bg-brand-orange-hover">
+                {location.heroCta}
+              </a>
+              <a href={COMPANY_INFO.phoneTel} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-[14.5px] font-bold text-white transition hover:bg-white/10">
+                <FiPhoneCall /> {COMPANY_INFO.phone}
+              </a>
+              <a href={COMPANY_INFO.googleBusinessUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-[14.5px] font-bold text-white transition hover:bg-white/10">
+                ⭐ 5.0 on Google
+              </a>
+            </div>
+          </div>
+        </section>
 
-      <main className="relative grow">
-        {/* Section 1: Location-Specific Hero using cinematic video engine */}
-        <HeroVideo
-          customHeadline={location.heroHeadline}
-          customSubheadline={location.heroSubheadline}
-          customCta={location.heroCta}
-          sourceSlug={location.slug}
-        />
+        {/* Intro + coverage */}
+        <section className="section-pad bg-white">
+          <div className="site-container grid gap-12 lg:grid-cols-[1.35fr_1fr]">
+            <div>
+              <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-electric-700">
+                <span className="h-px w-8 bg-brand-orange" /> Local coverage
+              </p>
+              <h2 className="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[44px]">
+                {location.introTitle}
+              </h2>
+              <p className="mt-5 text-[15.5px] leading-relaxed text-slate-600">{location.introDescription}</p>
+              <div className="mt-7 rounded-3xl border border-slate-200 bg-mist p-6">
+                <h3 className="text-[15px] font-extrabold text-navy-900">Regional climatic &amp; structural challenges</h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-slate-600">{location.localChallenges}</p>
+              </div>
+            </div>
+            <aside className="h-fit rounded-3xl border border-slate-200 bg-mist p-6 lg:p-7">
+              <h2 className="text-[18px] font-extrabold text-navy-900">{location.city} service areas</h2>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">
+                Inspection teams actively deployed across these {location.city} localities:
+              </p>
+              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {location.coverageAreas.map((area) => (
+                  <li key={area} className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[13px] font-medium text-slate-800">
+                    <FiCheck className="mt-0.5 shrink-0 text-brand-orange" /> {area}
+                  </li>
+                ))}
+              </ul>
+              <a href="#contact" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-bold text-electric-600 transition hover:text-brand-orange">
+                Check if your sector is covered <FiArrowRight />
+              </a>
+            </aside>
+          </div>
+        </section>
 
-        {/* Breadcrumb Navigation */}
-        <LocationBreadcrumbs city={location.city} />
+        {/* Common problems */}
+        <section className="section-pad bg-mist">
+          <div className="site-container">
+            <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-electric-700">
+              <span className="h-px w-8 bg-brand-orange" /> Common problems
+            </p>
+            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[44px]">
+              Leakage problems we fix in {location.city}
+            </h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {location.commonProblems.map((problem) => (
+                <article key={problem.title} className="rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(4,16,31,0.35)]">
+                  <h3 className="text-[16.5px] font-extrabold text-navy-900">{problem.title}</h3>
+                  <p className="mt-2.5 text-[14px] leading-relaxed text-slate-600">{problem.description}</p>
+                  <p className="mt-4 border-t border-slate-100 pt-4 text-[13.5px] leading-relaxed text-slate-700">
+                    <span className="font-bold text-brand-orange">Treatment: </span>{problem.treatment}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {/* Certified Application Partners Auto-Scroll */}
-        <BrandLogosSection />
-
-        {/* Interactive Google Map: 4 Regional Service Locations */}
-        <GoogleMapSection
-          initialLocationId={
-            location.slug === "noida" ||
-            location.slug === "gurugram" ||
-            location.slug === "ghaziabad" ||
-            location.slug === "delhi"
-              ? location.slug
-              : "noida"
-          }
-        />
-
-        {/* Section 2: Local Service Introduction & Geographic Coverage */}
-        <section className="py-24 bg-white border-t border-slate-200/90">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold tracking-widest uppercase">
-                  <FiMapPin className="text-brand-orange text-sm" />
-                  <span>Local Diagnostic Coverage • {location.city}</span>
-                </div>
-
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                  {location.introTitle}
-                </h2>
-
-                <p className="text-slate-600 text-base leading-relaxed">
-                  {location.introDescription}
+        {/* Services in this city */}
+        <section className="section-pad bg-white">
+          <div className="site-container">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-electric-700">
+                  <span className="h-px w-8 bg-brand-orange" /> Services
                 </p>
-
-                {/* Climatic & Structural Challenge in this City */}
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                  <div className="flex items-center gap-2 text-brand-orange font-bold text-xs uppercase tracking-wider">
-                    <FaTemperatureHigh className="text-sm" />
-                    <span>Regional Climatic & Structural Challenges</span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {location.localChallenges}
-                  </p>
-                </div>
+                <h2 className="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[44px]">
+                  Waterproofing services in {location.city}
+                </h2>
               </div>
-
-              {/* Verified Sector / Locality Coverage Chips */}
-              <div className="lg:col-span-5">
-                <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                    <h3 className="text-lg font-bold text-slate-900">
-                      {location.city} Service Areas
-                    </h3>
-                    <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                      Confirmed Coverage
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-slate-500">
-                    Our technical inspection teams are actively deployed across the following {location.city} localities:
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {location.coverageAreas.map((area) => (
-                      <div
-                        key={area}
-                        className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 shadow-xs"
-                      >
-                        <FiCheckCircle className="text-sky-600 text-xs shrink-0" />
-                        <span className="truncate">{area}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="pt-2">
-                    <a
-                      href="#contact"
-                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white font-bold text-xs shadow-md transition-colors text-center"
-                    >
-                      <span>Check If Your {location.city} Sector Is Covered</span>
-                      <FiArrowRight className="text-xs" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <Link href="/services" className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-3 text-[14px] font-bold text-navy-900 transition hover:border-brand-orange hover:text-brand-orange">
+                View all services <FiArrowRight />
+              </Link>
             </div>
-          </div>
-        </section>
-
-        {/* Section 3: Common Problems in this Location */}
-        <section className="py-20 bg-slate-50 border-t border-slate-200/90">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center max-w-3xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold tracking-widest uppercase">
-                <FiAlertTriangle className="text-brand-orange text-sm" />
-                <span>Diagnostic Patterns</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                Prevalent Leakage & Seepage Issues in {location.city}
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                Based on our technical inspection audits across {location.city}, these are the most frequent substrate failure points.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {location.commonProblems.map((prob) => (
-                <div
-                  key={prob.title}
-                  className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    <h3 className="text-lg font-bold text-slate-900 tracking-tight">
-                      {prob.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {prob.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider">
-                      Engineered Treatment
-                    </span>
-                    <p className="text-xs text-slate-800 font-medium">
-                      {prob.treatment}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: Recommended Services for this Area */}
-        <section className="py-20 bg-white border-t border-slate-200/90">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center max-w-3xl mx-auto space-y-4">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                Recommended Waterproofing Specifications for {location.city}
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                Systematic chemical and polymer systems adapted to local building architectures.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {location.recommendedServices.map((rec) => (
-                <div
-                  key={rec.title}
-                  className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-3">
-                    <span className="text-xs font-semibold text-sky-700">
-                      {rec.bestFor}
-                    </span>
-                    <h3 className="text-xl font-bold text-slate-900">
-                      {rec.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {rec.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-200">
-                    <a
-                      href="#contact"
-                      className="text-xs font-bold text-brand-orange hover:text-brand-orange-hover transition-colors flex items-center gap-1"
-                    >
-                      <span>Inquire Specification</span>
-                      <FiArrowRight className="text-xs" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Reusable Core Sections */}
-        <ProcessSection />
-        <IndustriesSection />
-        <ProjectsSection />
-        <WhyChooseUsSection />
-
-        {/* Section 9: Location-Specific FAQs */}
-        <section className="py-24 bg-slate-50 border-t border-slate-200/90">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold tracking-widest uppercase">
-                <span>Local Knowledge</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                Waterproofing FAQs in {location.city}
-              </h2>
-              <p className="text-slate-600 text-sm">
-                Answers to common queries asked by property owners across {location.city}.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {location.faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <div
-                    key={faq.question}
-                    className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer"
-                    >
-                      <span className="text-base font-bold text-slate-900">
-                        {faq.question}
-                      </span>
-                      <FiChevronDown
-                        className={`text-sky-600 shrink-0 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 10: Location Contact & Lead Generation */}
-        <ContactSection
-          defaultLocation={location.city}
-          sourceSlug={location.slug}
-          customHeadline={`Stop Water Leakage in ${location.city}.`}
-        />
-
-        {/* Internal Cross-Linking to other Service Corridors */}
-        <section className="py-16 bg-white border-t border-slate-200/90">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <h3 className="text-lg font-bold text-slate-900 text-center sm:text-left">
-              Explore RoofShield Waterproofing Across Other Delhi NCR Hubs:
-            </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {otherLocations.map((other) => (
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+              {ALL_SERVICES.slice(0, 8).map((service) => (
                 <Link
-                  key={other.slug}
-                  href={other.routePath}
-                  className="bg-slate-50 p-5 rounded-xl border border-slate-200 hover:border-sky-300 group transition-all shadow-xs"
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="group overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(4,16,31,0.35)]"
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-xs text-slate-500 uppercase tracking-wider block">
-                        Service Corridor
-                      </span>
-                      <span className="text-base font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
-                        Waterproofing in {other.city}
-                      </span>
-                    </div>
-                    <FiArrowRight className="text-brand-orange group-hover:translate-x-1 transition-transform" />
+                  <div className="relative h-40 overflow-hidden">
+                    <Image src={service.image} alt={`${service.name} in ${location.city}`} fill loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-[16px] font-extrabold text-navy-900">{service.name} in {location.city}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">{service.short}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-electric-600 transition group-hover:text-brand-orange">
+                      View service <FiArrowRight />
+                    </span>
                   </div>
                 </Link>
               ))}
             </div>
+            <p className="mt-8 flex items-center gap-2.5 text-[14px] font-semibold text-slate-700">
+              <FiShield className="shrink-0 text-brand-orange" />
+              Every {location.city} project ends with water testing and a warranty certificate you can verify online.
+            </p>
           </div>
         </section>
-      </main>
 
+        {/* FAQs — native details, zero JavaScript */}
+        <section className="section-pad bg-mist">
+          <div className="site-container grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+            <div>
+              <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-electric-700">
+                <span className="h-px w-8 bg-brand-orange" /> FAQs
+              </p>
+              <h2 className="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl">
+                Waterproofing in {location.city}, answered
+              </h2>
+              <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
+                Still unsure? Call {COMPANY_INFO.phone} ({COMPANY_INFO.operatingHours}) for a free inspection.
+              </p>
+            </div>
+            <div className="space-y-4">
+              {location.faqs.map((faq) => (
+                <details key={faq.question} className="group rounded-3xl border border-slate-200 bg-white p-6">
+                  <summary className="cursor-pointer list-none text-[16px] font-extrabold text-navy-900 marker:hidden">
+                    {faq.question}
+                  </summary>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Other locations */}
+        <section className="bg-white py-14">
+          <div className="site-container">
+            <h2 className="text-[18px] font-extrabold text-navy-900">Waterproofing in other areas</h2>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {otherLocations.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={other.routePath}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-5 py-2.5 text-[13.5px] font-bold text-slate-700 transition hover:border-brand-orange hover:text-brand-orange"
+                >
+                  <FiMapPin className="text-brand-orange" /> Waterproofing in {other.city}
+                </Link>
+              ))}
+              <Link
+                href="/locations"
+                className="inline-flex items-center gap-2 rounded-full bg-navy-950 px-5 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-brand-orange"
+              >
+                All service areas <FiArrowRight />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <ContactSection
+          defaultLocation={
+            location.group === "East Delhi" ? "Delhi" : (location.group ?? location.city)
+          }
+          sourceSlug={location.slug}
+        />
+      </main>
       <Footer />
       <WhatsAppButton />
       <MobileCallBar />

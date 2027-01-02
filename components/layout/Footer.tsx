@@ -1,155 +1,136 @@
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FiPhoneCall, FiMapPin, FiArrowUpRight } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa6";
+import { FiArrowUpRight, FiClock, FiMail, FiMapPin, FiPhoneCall, FiStar } from "react-icons/fi";
+import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import {
   COMPANY_INFO,
-  FOOTER_SERVICE_LINKS,
   FOOTER_COMPANY_LINKS,
+  FOOTER_SERVICE_LINKS,
   NAV_LOCATIONS,
 } from "@/lib/datas";
 
+/** RoofShield footer, designed from scratch to match the new header. */
 export default function Footer() {
-  const currentYear = COMPANY_INFO.establishedYear;
-
   return (
-    <footer className="bg-navy-950 text-slate-300 border-t border-slate-800/80 pt-16 pb-12">
-      <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-slate-800/80">
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="relative w-10 h-12 flex-shrink-0">
-                <Image
-                  src="/images/roofshield-logo.png"
-                  alt="RoofShield Logo"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-xl tracking-tight text-white">
+    <footer className="bg-navy-950 text-slate-300">
+      <div className="site-container pb-10 pt-16">
+        <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
+          <div>
+            <Link href="/" className="flex items-center gap-3" aria-label="RoofShield home">
+              <span className="relative block h-12 w-10">
+                <Image src="/images/roofshield-logo.png" alt="RoofShield logo" fill className="object-contain" />
+              </span>
+              <span className="leading-none">
+                <span className="block text-[21px] font-extrabold tracking-tight text-white">
                   ROOF<span className="text-electric-400">SHIELD</span>
                 </span>
-                <span className="text-[10px] tracking-widest text-slate-400 font-semibold uppercase -mt-1">
+                <span className="mt-1 block text-[9.5px] font-bold uppercase tracking-[0.22em] text-slate-400">
                   Waterproofing Solutions
                 </span>
-              </div>
+              </span>
             </Link>
-
-            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              <strong>{COMPANY_INFO.tagline}</strong> Advanced roof, terrace, wall seepage, basement, and industrial waterproofing engineering across Noida, Ghaziabad, and Delhi NCR.
+            <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-slate-400">
+              <strong className="text-slate-200">{COMPANY_INFO.tagline}</strong> Inspection-led roof, terrace,
+              wall, basement and industrial waterproofing across Delhi NCR.
             </p>
-
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <FiPhoneCall className="text-brand-orange text-sm shrink-0" />
+            <a
+              href="/contact-us"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-orange px-5 py-3 text-[13.5px] font-bold text-white transition hover:bg-brand-orange-hover"
+            >
+              Book a free inspection <FiArrowUpRight />
+            </a>
+            <div className="mt-6 flex items-center gap-2.5">
+              {[
+                { label: "RoofShield on Facebook", href: COMPANY_INFO.facebookUrl, Icon: FaFacebookF },
+                { label: "RoofShield on Instagram", href: COMPANY_INFO.instagramUrl, Icon: FaInstagram },
+                { label: "RoofShield on YouTube", href: COMPANY_INFO.youtubeUrl, Icon: FaYoutube },
+                { label: "Chat on WhatsApp", href: COMPANY_INFO.whatsappUrl, Icon: FaWhatsapp },
+              ].map(({ label, href, Icon }) => (
                 <a
-                  href={COMPANY_INFO.phoneTel}
-                  className="hover:text-white font-semibold transition-colors"
-                >
-                  {COMPANY_INFO.phone}
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <FaWhatsapp className="text-emerald-400 text-sm shrink-0" />
-                <a
-                  href={COMPANY_INFO.whatsappUrl}
+                  key={label}
+                  href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[15px] text-slate-200 transition hover:border-brand-orange hover:bg-brand-orange hover:text-white"
                 >
-                  Chat with Technical Team on WhatsApp
+                  <Icon />
                 </a>
-              </div>
-              <div className="flex items-center gap-2.5 text-slate-300">
-                <FiMapPin className="text-electric-400 text-sm shrink-0" />
-                <span>{COMPANY_INFO.address}</span>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Column 2: Waterproofing Services */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
-              Waterproofing Services
-            </h4>
-            <ul className="space-y-2.5 text-xs">
-              {FOOTER_SERVICE_LINKS.map((service) => (
-                <li key={service.name}>
-                  <a href={service.href} className="hover:text-electric-300 transition-colors">
-                    {service.name}
-                  </a>
+          <nav aria-label="Services">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Services</h3>
+            <ul className="mt-4 space-y-2.5 text-[14px] font-medium">
+              {FOOTER_SERVICE_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a href={link.href} className="transition hover:text-white">{link.name}</a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Column 3: Dedicated Location SEO Pages */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
-              Service Corridors
-            </h4>
-            <ul className="space-y-2.5 text-xs">
-              {NAV_LOCATIONS.map((loc) => (
-                <li key={loc.name}>
-                  <Link
-                    href={loc.href}
-                    className="hover:text-electric-300 transition-colors flex items-center gap-1 group"
-                  >
-                    <span>Waterproofing in {loc.name}</span>
-                    <FiArrowUpRight className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                </li>
-              ))}
-              <li className="pt-2 text-slate-400">
-                <span>Also serving Ghaziabad (Indirapuram, Vaishali) & Faridabad</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Quick Navigation & Inspection */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
-              Company & Process
-            </h4>
-            <ul className="space-y-2.5 text-xs">
+          <nav aria-label="Company">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Company</h3>
+            <ul className="mt-4 space-y-2.5 text-[14px] font-medium">
               {FOOTER_COMPANY_LINKS.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="hover:text-electric-300 transition-colors">
-                    {link.name}
-                  </a>
+                  <a href={link.href} className="transition hover:text-white">{link.name}</a>
                 </li>
               ))}
-              <li className="pt-2">
+              {NAV_LOCATIONS.map((loc) => (
+                <li key={loc.name}>
+                  <Link href={loc.href} className="transition hover:text-white">Waterproofing in {loc.name}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/locations" className="font-bold text-electric-400 transition hover:text-white">All service areas</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Contact</h3>
+            <ul className="mt-4 space-y-3.5 text-[14px] font-medium">
+              <li>
+                <a href={COMPANY_INFO.phoneTel} className="flex items-center gap-3 transition hover:text-white">
+                  <FiPhoneCall className="shrink-0 text-brand-orange" /> {COMPANY_INFO.phone}
+                </a>
+              </li>
+              <li>
+                <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 transition hover:text-white">
+                  <FaWhatsapp className="shrink-0 text-emerald-400" /> Chat on WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${COMPANY_INFO.email}`} className="flex items-center gap-3 transition hover:text-white">
+                  <FiMail className="shrink-0 text-electric-400" /> {COMPANY_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <FiMapPin className="mt-0.5 shrink-0 text-electric-400" /> {COMPANY_INFO.address}
+              </li>
+              <li className="flex items-center gap-3">
+                <FiClock className="shrink-0 text-electric-400" /> {COMPANY_INFO.operatingHours}
+              </li>
+              <li>
                 <a
-                  href="#contact"
-                  className="inline-block px-3 py-1.5 rounded-lg bg-brand-orange text-white font-bold text-[11px] hover:bg-brand-orange-hover transition-colors"
+                  href={COMPANY_INFO.googleBusinessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[13px] font-bold text-white transition hover:border-brand-orange hover:text-brand-orange"
                 >
-                  Book Free Inspection
+                  <FiStar className="text-brand-orange" /> View Google Business Profile
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Legal Disclaimer & Workmanship Terms */}
-        <div className="py-6 text-[11px] text-slate-400 border-b border-slate-800/80 leading-relaxed">
-          <p>
-            <strong>Engineering Disclaimer:</strong> {COMPANY_INFO.disclaimer}
-          </p>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {currentYear} {COMPANY_INFO.fullName}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span>Serving {COMPANY_INFO.primaryServiceAreas}</span>
-            <a href={COMPANY_INFO.phoneTel} className="text-electric-400 hover:text-white font-medium">
-              Call: {COMPANY_INFO.phone}
-            </a>
-          </div>
+        <div className="flex flex-col gap-3 pt-7 text-[12.5px] leading-relaxed text-slate-500 lg:flex-row lg:items-center lg:justify-between">
+          <p>© 2027 {COMPANY_INFO.legalName}. All rights reserved.</p>
+          <p className="max-w-2xl">{COMPANY_INFO.disclaimer}</p>
         </div>
       </div>
     </footer>
