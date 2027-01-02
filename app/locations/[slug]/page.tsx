@@ -13,9 +13,9 @@ interface DynamicLocationProps {
   params: Promise<{ slug: string }>;
 }
 
-// Only the city + area-cluster pages below exist; anything else is a 404,
-// so search engines never see thin auto-generated location URLs.
-export const dynamicParams = false;
+// Only the city + area-cluster pages below are generated; unknown slugs
+// call notFound() below, so search engines never see thin location URLs.
+// (No `dynamicParams` export: it is incompatible with cacheComponents.)
 
 export async function generateStaticParams() {
   return [...ALL_LOCATION_SLUGS, ...AREA_LOCATION_SLUGS].map((slug) => ({ slug }));
