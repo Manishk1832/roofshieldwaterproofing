@@ -50,7 +50,12 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  other: { "geo.region": "IN-UP", "geo.placename": "Noida" },
+  other: {
+    "geo.region": "IN-UP",
+    "geo.placename": "Noida",
+    "google-site-verification": "EFbcQ1WH-dXcOElcQMqUP2clNITphtQTFEhtQt3lSJI",
+    "msvalidate.01": "313C188FCE828D79E594DF7F98547AA8",
+  },
   formatDetection: {
     telephone: true,
     address: true,
